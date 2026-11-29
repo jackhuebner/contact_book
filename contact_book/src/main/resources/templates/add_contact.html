@@ -10,8 +10,20 @@
 </head>
 
 <body style = "background-color: lightyellow;">
+<input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="toggle">
+    <span class = "top_line common"></span>
+    <span class = "mid_line common"></span>
+    <span class = "bottom_line common"></span>
+  </label>
+<div class="sidenav">
+  <h1> MENU </h1>
+  <a href="#">My Contacts</a>
+  <a href="#">Favorites</a>
+  <a href="#">Settings</a>
+</div>
 
-<div>
+<div class="main">
     <h1>Add a New Contact</h1>
 
     <form th:action="@{/contacts}" th:object="${contact}" method="post">

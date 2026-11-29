@@ -99,7 +99,6 @@ public class WebController {
         if (existingContact == null) {
             return "redirect:/";
         }
-
         existingContact.setProfilePic(updatedContact.getProfilePic());
         existingContact.setFirstName(updatedContact.getFirstName());
         existingContact.setLastName(updatedContact.getLastName());
@@ -107,6 +106,7 @@ public class WebController {
         existingContact.setEmail(updatedContact.getEmail());
         existingContact.setAddress(updatedContact.getAddress());
         existingContact.setNotes(updatedContact.getNotes());
+
 
         return "redirect:/contacts/" + id;
     }

@@ -10,11 +10,34 @@
 </head>
 
 <body style = "background-color: lightyellow;">
-<div>
+<input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="toggle">
+    <span class = "top_line common"></span>
+    <span class = "mid_line common"></span>
+    <span class = "bottom_line common"></span>
+  </label>
+<div class="sidenav">
+  <h1> MENU </h1>
+  <a href="#">My Contacts</a>
+  <a href="#">Favorites</a>
+  <a href="#">Settings</a>
+</div>
+
+<div class="main">
     <h1 th:text="${formTitle}">Contact Form</h1>
 
     <form th:action="${formAction}" th:object="${contact}" method="post">
 
+       <label for = "profilePic">ProfilePic:</label>
+           <div class="image-container" id="uploadArea" style="cursor: pointer;">
+        <img id="preview"
+            th:src="${contact.profilePic} ? @{'/' + ${contact.profilePic}} : ''"
+            th:style="${contact.profilePic} ? '' : 'display: none;'"
+            alt="Profile img" />
+        <span id="placeholder" th:unless="${contact.profilePic}">Click to upload</span>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" style="display: none;"th:field="*{profilePic}" />
+    <script th:src="@{/profilepic.js}"></script>
         <label for="firstName">First Name:</label>
         <input type="text" id="firstName"
                th:field="*{firstName}" required>
