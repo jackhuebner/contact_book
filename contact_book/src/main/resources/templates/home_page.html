@@ -38,7 +38,7 @@
 
     <form>
       <div class="search">
-          <input class="search-input" type="search" placeholder ="Search contact...">
+          <input class="search-input" type="search" placeholder ="Search contact..." id = "searchbar" onkeyup ="search()">
       </div>
     </form>
     <div style=" display:flex; align-items: center; gap:15px; margin-top: 15px;" >
@@ -49,22 +49,23 @@
 
     <ul style = "list-style-type:none; padding:0;">
 
-        <li class = "contact" th:each="contact : ${contacts}" style="margin-bottom:10px">
+        <li class = "contact" th:each="contact : ${contacts}" style="margin-bottom:10px; display:flex; align-items: center;">
           <div style = " display:flex; align-items:center;" th:onclick="'window.location.href=\'/contacts/' + ${contact.id} + '\';'"> 
           <div class = "image-container" >
           <img th:src="${contact.profilePic}"></img>
           </div>
             <span
                th:text="${contact.fullName}"
-               style = "padding-left: 20px;">
+               style = "padding-left: 20px;"
+               class = "person">
             </span>
             
           </div>
-          <span class="material-symbols-outlined" style = "margin-left:auto; padding-right:10px">call</span>          
-
+          <span class="material-symbols-outlined" style = "margin-left:auto; padding-right:10px;">call</span>          
       </li>
     </ul>
 </div>
+<script src="./search.js"></script>
 </body>
 
 </html>

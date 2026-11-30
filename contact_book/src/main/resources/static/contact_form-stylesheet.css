@@ -104,10 +104,6 @@ padding-left:60px;
   color: #f1f1f1;
 }
 
-.main {
-  font-size: 28px; /* Increased text to enable scrolling */
-}
-
 #menu-toggle{
     display:none;
     visibility: hidden;
