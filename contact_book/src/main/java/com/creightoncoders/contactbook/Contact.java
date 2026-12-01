@@ -12,6 +12,9 @@ public class Contact {
     private String address;
     private String notes;
 
+    // New Favorites feature
+    private boolean favorite = false;
+
     public Contact() {
     }
 
@@ -84,6 +87,15 @@ public class Contact {
 
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    // Favorites getter and setter
+    public boolean isFavorite() {
+        return favorite;
+    }
+
+    public void setFavorite(boolean favorite) {
+        this.favorite = favorite;
     }
 
     public String getFullName() {

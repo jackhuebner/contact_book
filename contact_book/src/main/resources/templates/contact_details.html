@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
@@ -17,8 +18,8 @@
   </label>
 <div class="sidenav">
   <h1> MENU </h1>
-  <a href="#">My Contacts</a>
-  <a href="#">Favorites</a>
+  <a th:href="@{/}">My Contacts</a>
+  <a th:href="@{/?filter=favorites}">Favorites</a>
   <a href="#">Settings</a>
 </div>
 
@@ -26,6 +27,13 @@
     <h1>Contact Details</h1>
 
     <h2 th:text="${contact.fullName}">Contact Name</h2>
+
+    <form th:action="@{/contacts/{id}/favorite(id=${contact.id})}"
+          method="post">
+        <button type="submit"
+                th:text="${contact.favorite} ? '★ Remove from Favorites' : '☆ Add to Favorites'">
+        </button>
+    </form>
 
 <div class="image-container" id="uploadArea" style="cursor: pointer;">
     <img id="preview"

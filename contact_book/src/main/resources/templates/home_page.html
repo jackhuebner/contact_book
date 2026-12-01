@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
@@ -17,8 +18,8 @@
 
 <div class="sidenav">
   <h1> MENU </h1>
-  <a href="#">My Contacts</a>
-  <a href="#">Favorites</a>
+  <a th:href="@{/}">My Contacts</a>
+  <a th:href="@{/?filter=favorites}">Favorites</a>
   <a href="#">Settings</a>
 </div>
 
@@ -42,8 +43,8 @@
       </div>
     </form>
     <div style=" display:flex; align-items: center; gap:15px; margin-top: 15px;" >
-      <button class="filter">All Contacts</button>
-      <button class="filter">Favorites</button>
+      <button class="filter" type="button" onclick="window.location.href='/'">All Contacts</button>
+      <button class="filter" type="button" onclick="window.location.href='/?filter=favorites'">Favorites</button>
     </div>
 
 
@@ -59,11 +60,13 @@
                style = "padding-left: 20px;"
                class = "person">
             </span>
+            <span th:if="${contact.favorite}" style="padding-left:10px; color:gold;">★</span>
             
           </div>
           <span class="material-symbols-outlined" style = "margin-left:auto; padding-right:10px;">call</span>          
       </li>
     </ul>
+    <p th:if="${favoritesOnly and #lists.isEmpty(contacts)}">You have no favorite contacts yet.</p>
 </div>
 <script src="./search.js"></script>
 </body>
