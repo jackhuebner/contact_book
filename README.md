@@ -14,7 +14,6 @@ This project is a web-based contact book where users can view, edit, update, and
 git clone https://github.com/jackhuebner/contact_book
 cd project-name
 ```
-.\mvnw clean spring-boot:run
 
 ### Running the Code
 ```bash
